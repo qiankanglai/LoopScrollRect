@@ -1974,8 +1974,8 @@ namespace UnityEngine.UI
                     GetVerticalOffsetAndSize(out totalSize, out offset);
 
                     if (totalSize <= m_ViewBounds.size.y)
-                        return (offset > m_ViewBounds.max.y) ? 1 : 0;
-                    return (offset - m_ViewBounds.max.y) / (totalSize - m_ViewBounds.size.y);
+                        return (m_ViewBounds.min.y > offset - totalSize) ? 1 : 0;
+                    return 1f - (offset - m_ViewBounds.max.y) / (totalSize - m_ViewBounds.size.y);
                 }
                 else
                     return 0.5f;
@@ -2023,7 +2023,7 @@ namespace UnityEngine.UI
                 
                 if (totalSize >= m_ViewBounds.size.y)
                 {
-                    newAnchoredPosition -= offset - value * (totalSize - m_ViewBounds.size.y) - m_ViewBounds.max.y;
+                    newAnchoredPosition -= offset - (1 - value) * (totalSize - m_ViewBounds.size.y) - m_ViewBounds.max.y;
                 }
             }
             //==========LoopScrollRect==========
